@@ -347,7 +347,7 @@ const mbprintNote = (images) => {
     : images && images.noBleed
       ? "Dans le générateur, choisissez « Files have no bleed – generate »."
       : "Réglez le fond perdu dans le générateur avant de produire le PDF.";
-  return `<span class="fnote">${reglage} <a href="guide-impression.html#mbprint">Voir le guide</a></span>`;
+  return `<span class="fnote">${reglage} <a href="guide-impression.html#mbprint">Voir le guide</a><br>Ces zips ne dispensent pas de vérifier chaque carte sur le site de MBPrint avant de commander : cette vérification reste de votre responsabilité.</span>`;
 };
 // Plusieurs zips MBPrint : on affiche le nom du paquet (scénario, sets...).
 const deckName = (name) => {

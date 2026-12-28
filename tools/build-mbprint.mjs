@@ -113,6 +113,9 @@ function readmeFor(ratio) {
     "2. Importez ce zip tel quel, sans le décompresser (Importuj talię (ZIP / JSON)).",
     "3. Vérifiez le réglage après l'import, puis l'aperçu : aucun texte à l'envers à l'intérieur de la ligne de coupe.",
     "",
+    "Ce zip ne dispense pas de vérifier chaque carte sur le site de MBPrint avant de commander",
+    "(recto, verso, dos, fond perdu, nombre d'exemplaires) : cela reste de votre responsabilité.",
+    "",
   ].join("\r\n");
 }
 
