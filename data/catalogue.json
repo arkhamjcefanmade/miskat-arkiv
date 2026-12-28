@@ -1,7 +1,7 @@
 {
   "meta": {
     "langue": "fr",
-    "miseAJour": "2026-11-21",
+    "miseAJour": "2026-12-28",
     "source": "fanmade_listing_fr.csv — communauté arkhamhorrorfr (forum + Discord)",
     "note": "Champ `type` = type de contenu ; champ `cycle` = cycle de traduction fan-made (indépendant du type). Voir `cycles` pour le détail de chaque cycle."
   },
@@ -899,7 +899,7 @@
       "titreVO": null,
       "type": "campagne",
       "cycle": "Cycle 10",
-      "etat": "en-travaux",
+      "etat": "disponible",
       "langue": "fr",
       "publie": true,
       "image": "img/thumbs/les-ombres-de-yog-sothoth.jpg",
@@ -908,13 +908,18 @@
         "fichier": null
       },
       "images": {
-        "noBleed": true,
-        "bleed": false
+        "noBleed": false,
+        "bleed": true
       },
       "contactPanierPartage": null,
       "commentaire": null,
       "creator": "Red_Rob",
-      "archive": null,
+      "archive": {
+        "id": "ahlcg-fr-les-ombres-de-yog-sothoth",
+        "guide": "ahlcg-fr-les-ombres-de-yog-sothoth-guide.pdf",
+        "planche": "ahlcg-fr-les-ombres-de-yog-sothoth-planche-a4.pdf",
+        "images": "ahlcg-fr-les-ombres-de-yog-sothoth-cartes-avec-bleed.zip"
+      },
       "datePublication": "2023-05",
       "sortKey": "Ombres de Yog Sothoth",
       "traducteur": "Fuhraih"

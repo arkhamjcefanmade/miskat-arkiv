@@ -194,7 +194,9 @@
       "guide": "08 - Campagnes Fan-Made/FC09 - Au Coeur des Ténèbres (04-2023)/Guide/FC09 - Guide de Campagne (A4).pdf",
       "imagesDir": "08 - Campagnes Fan-Made/FC09 - Au Coeur des Ténèbres (04-2023)",
       "imagesSuffix": "archive-complete",
-      "imagesExclude": ["FC09 - Au Coeur des Ténèbres (04-2023).md"],
+      "imagesExclude": [
+        "FC09 - Au Coeur des Ténèbres (04-2023).md"
+      ],
       "creator": "Vinn_Quest"
     },
     "les-disparus-de-killineq": {
@@ -202,7 +204,9 @@
       "guide": "08 - Campagnes Fan-Made/FC01 - Les Disparus de Killineq (05-2020)/Guide/FC01 - Guide de Campagne (A4).pdf",
       "imagesDir": "08 - Campagnes Fan-Made/FC01 - Les Disparus de Killineq (05-2020)",
       "imagesSuffix": "archive-complete",
-      "imagesExclude": ["FC01 - Les Disparus de Killineq (05-2020).md"],
+      "imagesExclude": [
+        "FC01 - Les Disparus de Killineq (05-2020).md"
+      ],
       "creator": "Docteur Cheux"
     },
     "lappel-du-porte-peste": {
@@ -265,6 +269,56 @@
       "imagesDir": "Metro_1933/img avec bleed",
       "imagesBleed": true,
       "creator": "Nonobstant"
+    },
+    "les-ombres-de-yog-sothoth": {
+      "source": "telechargements",
+      "guide": "les-ombres-de-yog-sothoth/Les Ombres de Yog Sototh Guide.pdf",
+      "planche": [
+        "les-ombres-de-yog-sothoth/planches pdf/SC1/SC1 scenario.pdf",
+        "les-ombres-de-yog-sothoth/planches pdf/SC1/SC1 lieux.pdf",
+        "les-ombres-de-yog-sothoth/planches pdf/SC1/SC1 rencontre.pdf",
+        "les-ombres-de-yog-sothoth/planches pdf/SC2/SC2 scenario.pdf",
+        "les-ombres-de-yog-sothoth/planches pdf/SC2/SC2 lieux.pdf",
+        "les-ombres-de-yog-sothoth/planches pdf/SC2/SC2 rencontre.pdf",
+        "les-ombres-de-yog-sothoth/planches pdf/SC2/SC2 histoire.pdf",
+        "les-ombres-de-yog-sothoth/planches pdf/SC3/SC3 scénario.pdf",
+        "les-ombres-de-yog-sothoth/planches pdf/SC3/SC3 lieux.pdf",
+        "les-ombres-de-yog-sothoth/planches pdf/SC3/SC3 rencontre.pdf",
+        "les-ombres-de-yog-sothoth/planches pdf/SC3/SC3 histoire.pdf",
+        "les-ombres-de-yog-sothoth/planches pdf/SC4/SC4 scenario.pdf",
+        "les-ombres-de-yog-sothoth/planches pdf/SC4/SC4 lieux.pdf",
+        "les-ombres-de-yog-sothoth/planches pdf/SC4/SC4 rencontre.pdf",
+        "les-ombres-de-yog-sothoth/planches pdf/SC4/SC4 soutiens.pdf",
+        "les-ombres-de-yog-sothoth/planches pdf/SC5/SC5 scénario.pdf",
+        "les-ombres-de-yog-sothoth/planches pdf/SC5/SC5 lieux.pdf",
+        "les-ombres-de-yog-sothoth/planches pdf/SC5/SC5 rencontre.pdf",
+        "les-ombres-de-yog-sothoth/planches pdf/SC6/SC scenario.pdf",
+        "les-ombres-de-yog-sothoth/planches pdf/SC6/SC6 lieux.pdf",
+        "les-ombres-de-yog-sothoth/planches pdf/SC6/SC6 rencontre.pdf",
+        "les-ombres-de-yog-sothoth/planches pdf/SC6/SC6 soutien.pdf",
+        "les-ombres-de-yog-sothoth/planches pdf/SC7/SC7 scenario.pdf",
+        "les-ombres-de-yog-sothoth/planches pdf/SC7/SC7 rencontre.pdf",
+        "les-ombres-de-yog-sothoth/planches pdf/SC7/SC7 set1.pdf",
+        "les-ombres-de-yog-sothoth/planches pdf/SC7/SC7 set2.pdf",
+        "les-ombres-de-yog-sothoth/planches pdf/SC7/SC7 soutien.pdf",
+        "les-ombres-de-yog-sothoth/planches pdf/SC8/SC8.pdf",
+        "les-ombres-de-yog-sothoth/planches pdf/Sets de rencontre/rencontre 1.pdf",
+        "les-ombres-de-yog-sothoth/planches pdf/Sets de rencontre/rencontre 2.pdf",
+        "les-ombres-de-yog-sothoth/planches pdf/Sets de rencontre/rencontre 3.pdf",
+        "les-ombres-de-yog-sothoth/planches pdf/Sets de rencontre/rencontre 4.pdf",
+        "les-ombres-de-yog-sothoth/planches pdf/Perturbation/soutiens.pdf",
+        "les-ombres-de-yog-sothoth/planches pdf/Perturbation/verso perturbation.pdf",
+        "les-ombres-de-yog-sothoth/planches pdf/Perturbation/perturbation 1.pdf"
+      ],
+      "extras": [
+        {
+          "src": "les-ombres-de-yog-sothoth/Separateurs/separateurs.pdf",
+          "name": "separateurs.pdf"
+        }
+      ],
+      "imagesDir": "les-ombres-de-yog-sothoth/png avec fond perdu",
+      "imagesBleed": true,
+      "creator": "Red_Rob (VO) ; Fuhraih (trad.)"
     }
   }
 }
