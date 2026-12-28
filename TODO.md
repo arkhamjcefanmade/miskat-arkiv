@@ -77,10 +77,8 @@ Idées et chantiers pas encore planifiés. Rien d'urgent ici.
       référencée dans le catalogue (Cycle 6) mais non publiée (`publie: false`,
       `etat: inconnu`). Suivre la procédure d'upload de CONTRIBUTING.md une
       fois le contenu prêt, puis passer `publie` à `true`.
-- [ ] **Les Ombres de Yog Sothoth : finitions** — zips MBPrint générés dans dist/mbprint/ (non publiés),
-      retirer de l'item archive.org l'ancien
-      `ahlcg-fr-les-ombres-de-yog-sothoth-cartes-sans-bleed.zip`, encore listé
-      sur la page détail.
+- [ ] **Les Ombres de Yog Sothoth : publier les zips MBPrint ?** — générés
+      dans dist/mbprint/, pas encore en ligne.
 - [ ] **Normaliser le format des images de cartes** (PNG vs JPG) : constaté que
       Shomm exporte tantôt en PNG (non compressé, ex. Matières Noires : 792
       cartes en PNG = 4,9 Go, vs Fondations/Alice en JPG = ~1,1 Go pour un
