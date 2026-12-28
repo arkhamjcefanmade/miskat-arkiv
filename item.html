@@ -266,7 +266,7 @@ Promise.all([
 
     const dlWrap = document.getElementById("dlWrap");
     const dlHtml = it.archive
-      ? `<a class="dl-btn" href="${esc(IA_ARCHIVE(it.archive.id))}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg> Télécharger l'archive complète</a>`
+      ? `<a class="dl-btn" href="${esc(IA_ARCHIVE(it.archive.id))}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg> Tout télécharger</a>`
       : `<span style="color:var(--text-dim); font-size:0.88rem;">Pas encore hébergé — bientôt disponible.</span>`;
     const mpcHtml = it.contactPanierPartage
       ? `<span class="mpc-contact">Contact Panier MPC : <strong>${esc(it.contactPanierPartage)}</strong>
@@ -310,27 +310,31 @@ Promise.all([
   });
 
 // Liste des fichiers individuels de l'item archive.org, en complément du
-// bouton "archive complète". Chargé à part et silencieusement ignoré en
+// bouton "Tout télécharger". Chargé à part et silencieusement ignoré en
 // cas d'échec (l'API archive.org peut être lente ou temporairement down).
-const FILE_LABELS = [
-  [/guide/i, "Guide"],
-  [/planche.*sans-bleed/i, "Planche d'impression (sans fond perdu)"],
-  [/planche.*avec-bleed/i, "Planche d'impression (avec fond perdu)"],
-  [/planche/i, "Planche d'impression"],
-  [/mbprint.*\.pdf$/i, "PDF pour MBPrint (une carte par page)"],
-  [/mbprint.*\.zip$/i, "Zip pour MBPrint"],
-  [/separateur|intercalaire/i, "Séparateurs"],
-  [/background/i, "Background de la campagne"],
-  [/carnet.?de.?campagne/i, "Carnet de campagne"],
-  [/cartes|images/i, "Cartes (images)"],
-  [/archive.?complete/i, "Archive complète"],
+// Présentation unique des fichiers : [rang, motif, nom]. La liste est triée
+// par rang, et chaque ligne se lit « nom · précision · format ».
+const FILE_KINDS = [
+  [1, /guide/i, "Guide"],
+  [2, /carnet.?de.?campagne/i, "Carnet de campagne"],
+  [3, /background/i, "Background de la campagne"],
+  [6, /mbprint/i, "MBPrint"],
+  [4, /planche/i, "Planche A4"],
+  [7, /separateur|intercalaire/i, "Séparateurs"],
+  [5, /cartes|images|archive.?complete/i, "Cartes (images)"],
 ];
-const labelFor = (name) => {
-  const match = FILE_LABELS.find(([re]) => re.test(name));
-  if (match) return match[1];
-  // Certaines campagnes n'ont qu'un seul zip fourre-tout, sans suffixe distinctif.
-  if (/\.zip$/i.test(name)) return "Archive complète";
-  return name;
+const kindOf = (name) => FILE_KINDS.find(([, re]) => re.test(name)) || [8, null, null];
+const labelFor = (name, images) => {
+  const [, , label] = kindOf(name);
+  if (!label) return name;
+  const parts = [label];
+  if (/sans-bleed/i.test(name)) parts.push("sans fond perdu");
+  else if (/avec-bleed/i.test(name)) parts.push("avec fond perdu");
+  // Zips « archive-complete » : le nom ne dit rien du fond perdu, la fiche si.
+  else if (/archive.?complete/i.test(name) && images && images.bleed !== images.noBleed)
+    parts.push(images.bleed ? "avec fond perdu" : "sans fond perdu");
+  parts.push(name.split(".").pop().toUpperCase());
+  return parts.join(" · ");
 };
 const formatSize = (bytes) => {
   const mb = bytes / 1048576;
@@ -364,9 +368,10 @@ function loadFiles(archiveId, images) {
       );
       if (!files.length) return;
       document.getElementById("filesList").innerHTML = files
+        .sort((a, b) => kindOf(a.name)[0] - kindOf(b.name)[0] || a.name.localeCompare(b.name))
         .map(
           (f) => `<li>
-            <span class="fname">${esc(labelFor(f.name) + deckName(f.name))}${f.size ? ` <span class="fsize">(${esc(formatSize(Number(f.size)))})</span>` : ""}${SPOILER_FILES.test(f.name) ? ` <span class="spoiler-tag" title="Contient des éléments d'intrigue — à réserver pour après la campagne">⚠ Spoils</span>` : ""}</span>
+            <span class="fname">${esc(labelFor(f.name, images) + deckName(f.name))}${f.size ? ` <span class="fsize">(${esc(formatSize(Number(f.size)))})</span>` : ""}${SPOILER_FILES.test(f.name) ? ` <span class="spoiler-tag" title="Contient des éléments d'intrigue — à réserver pour après la campagne">⚠ Spoils</span>` : ""}</span>
             <a class="fdl" href="https://archive.org/download/${esc(archiveId)}/${esc(f.name)}" target="_blank">Télécharger ↓</a>
             ${/mbprint.*\.zip$/i.test(f.name) ? mbprintNote(images) : ""}
           </li>`,
