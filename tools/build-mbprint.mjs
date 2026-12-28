@@ -99,6 +99,23 @@ function classify(w, h) {
   return "other";
 }
 
+// Le réglage de fond perdu ne peut pas être enregistré dans deck.json : on l'indique
+// à l'utilisateur. 63,5 x 88,9 mm = 0,714 ; avec 3,18 mm par bord = 0,733.
+function readmeFor(ratio) {
+  const reglage =
+    ratio >= 0.731 && ratio <= 0.736 ? "choisissez « Files include bleeds » et indiquez 3,18 mm."
+    : ratio >= 0.712 && ratio <= 0.716 ? "choisissez « Files have no bleed – generate » (images sans fond perdu)."
+    : "vérifiez le réglage du fond perdu : ces images ont un format inhabituel.";
+  return [
+    "Avant d'importer sur https://generator.mbprint.pl",
+    "",
+    `1. Dans les réglages de fond perdu, ${reglage}`,
+    "2. Importez ce zip tel quel, sans le décompresser (Importuj talię (ZIP / JSON)).",
+    "3. Vérifiez le réglage après l'import, puis l'aperçu : aucun texte à l'envers à l'intérieur de la ligne de coupe.",
+    "",
+  ].join("\r\n");
+}
+
 // ── extraction + inventaire ──────────────────────────────────────────────────
 const tmp = mkdtempSync(path.join(os.tmpdir(), `mbprint-${id}-`));
 console.log(`▶ ${id} — source : ${path.basename(srcZip)}`);
@@ -149,6 +166,8 @@ for (const b of [...backs, ...pairs.map((p) => p.back)]) { const k = `${b.dir}\u
 const usedBacks = new Set();
 const orphanFronts = [];
 for (const f of fronts) {
+  // forcePlayerBack : ne pas emprunter le dos d'une carte de même nom
+  if ((rules.forcePlayerBack || []).some((rx) => new RegExp(rx, "i").test(f.base))) { orphanFronts.push(f); continue; }
   const fn = squash(f.name);
   let cand = backIndex.get(`${f.dir}\u0000${fn}`);
   if (!cand) { cand = []; for (const [k, lst] of backIndex) { const [d, n] = k.split("\u0000"); if (n === fn) cand.push(...lst); } }
@@ -281,7 +300,7 @@ for (const [deckKey, list] of deckMap) {
       else backName = putRaw(e.back);
       stats.pairs++;
     } else {
-      const kind = (rules.playerDir ? new RegExp(rules.playerDir, "i") : PLAYER_DIR).test(e.front.dir) || (rules.playerBack || []).some((rx) => new RegExp(rx, "i").test(e.front.base)) ? "player" : "enc";
+      const kind = (rules.playerDir ? new RegExp(rules.playerDir, "i") : PLAYER_DIR).test(e.front.dir) || [...(rules.playerBack || []), ...(rules.forcePlayerBack || [])].some((rx) => new RegExp(rx, "i").test(e.front.base)) ? "player" : "enc";
       backName = landscape ? null : await genericBack(kind);
       if (backName) { stats[kind === "player" ? "genericPlayer" : "genericEnc"]++; assigned.push(`${kind === "player" ? "JOUEUR   " : "RENCONTRE"} | ${e.front.rel}`); } else { stats.noBack++; assigned.push(`SANS DOS  | ${e.front.rel}`); }
     }
@@ -297,6 +316,9 @@ for (const [deckKey, list] of deckMap) {
     parts: [{ code: "arkham-vault", name: `${item.titre} — ${deckKey}`, cards: deckCards }],
   };
   writeFileSync(path.join(work, "deck.json"), JSON.stringify(deck, null, 2));
+  const readme = readmeFor(tw / th);
+  writeFileSync(path.join(work, "LISEZMOI.txt"), readme);
+  if (!flag("--dry")) writeFileSync(path.join(outDir, "LISEZMOI.txt"), readme);
 
   // contrôle : rejoue la résolution de noms du générateur (correspondance exacte, insensible à la casse)
   const have = new Set(readdirSync(imgDir).map((n) => n.toLowerCase()));
@@ -309,7 +331,7 @@ for (const [deckKey, list] of deckMap) {
   const zipPath = path.join(outDir, zipName);
   // -mcu=on : noms en UTF-8 avec le drapeau posé. Sans lui, 7-Zip écrit les accents en page OEM
   // sans drapeau, et JSZip (navigateur) les relit en CP437 : les noms de deck.json ne correspondent plus.
-  sevenzip(["a", "-tzip", "-mx=0", "-mcu=on", "-bso0", "-bsp0", zipPath, "deck.json", "images"], { cwd: work });
+  sevenzip(["a", "-tzip", "-mx=0", "-mcu=on", "-bso0", "-bsp0", zipPath, "deck.json", "images", "LISEZMOI.txt"], { cwd: work });
   if (statSync(zipPath).size < 1.9e9) {
     const inZip = new Set(new AdmZip(zipPath).getEntries().map((e) => e.entryName.split("/").pop().toLowerCase()));
     const lost = deckCards.flatMap((c) => [c.front.Name, c.back?.Name]).filter((n) => n && !inZip.has(n.toLowerCase()));

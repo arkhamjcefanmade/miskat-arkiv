@@ -77,8 +77,8 @@ Idées et chantiers pas encore planifiés. Rien d'urgent ici.
       référencée dans le catalogue (Cycle 6) mais non publiée (`publie: false`,
       `etat: inconnu`). Suivre la procédure d'upload de CONTRIBUTING.md une
       fois le contenu prêt, puis passer `publie` à `true`.
-- [ ] **Les Ombres de Yog Sothoth : finitions** — produire les zips MBPrint
-      (facultatif) et retirer de l'item archive.org l'ancien
+- [ ] **Les Ombres de Yog Sothoth : finitions** — zips MBPrint générés dans dist/mbprint/ (non publiés),
+      retirer de l'item archive.org l'ancien
       `ahlcg-fr-les-ombres-de-yog-sothoth-cartes-sans-bleed.zip`, encore listé
       sur la page détail.
 - [ ] **Normaliser le format des images de cartes** (PNG vs JPG) : constaté que

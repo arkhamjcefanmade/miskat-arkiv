@@ -1,5 +1,5 @@
 {
-  "_doc": "Règles par item pour tools/build-mbprint.mjs (voir l'en-tête de l'outil). quantitiesFile : fichier texte du zip source listant les exemplaires (\"En 3x : - Nom (set X)\"), les cartes non listées valent 1. playerBack : motifs (regex, sur le nom de fichier) des cartes recto seul qui doivent recevoir le dos joueur (soutiens d'histoire rangés dans des dossiers de scénario). playerDir : regex remplaçant la détection par défaut des dossiers de cartes joueur (\"(?!)\" = aucun).",
+  "_doc": "Règles par item pour tools/build-mbprint.mjs (voir l'en-tête de l'outil). quantitiesFile : fichier texte du zip source listant les exemplaires (\"En 3x : - Nom (set X)\"), les cartes non listées valent 1. playerBack : motifs (regex, sur le nom de fichier) des cartes recto seul qui doivent recevoir le dos joueur (soutiens d'histoire rangés dans des dossiers de scénario). playerDir : regex remplaçant la détection par défaut des dossiers de cartes joueur (\"(?!)\" = aucun). forcePlayerBack : motifs des cartes recto seul qui reçoivent le dos joueur même si une carte de même nom a un autre dos.",
   "items": {
     "la-sororite-des-secrets": {
       "quantitiesFile": "Nombres de Cartes à Faire.txt",
@@ -15,6 +15,14 @@
         "^Le-Chat-Noir-Face",
         "^Cadette-Maheswaran",
         "^Le-Capitaine"
+      ]
+    },
+    "les-ombres-de-yog-sothoth": {
+      "playerBack": [
+        "^168a Cin"
+      ],
+      "forcePlayerBack": [
+        "^448a "
       ]
     }
   }

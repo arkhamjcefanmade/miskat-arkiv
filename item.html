@@ -142,6 +142,10 @@
     font-size: 0.88rem;
   }
   .box li:last-child { border-bottom: none; }
+  .box li:has(.fnote) { flex-wrap: wrap; }
+  .box li:has(.fnote) .fname { flex: 1; min-width: 0; }
+  .box .fnote { flex-basis: 100%; color: var(--text-dim); font-size: 0.8rem; }
+  .box .fnote a { color: var(--accent); }
   .box .fname { color: var(--text); }
   .box .fsize { color: var(--text-dim); font-size: 0.8rem; white-space: nowrap; }
   .box .spoiler-tag {
@@ -299,7 +303,7 @@ Promise.all([
     document.getElementById("status").hidden = true;
     document.getElementById("main").hidden = false;
 
-    if (it.archive) loadFiles(it.archive.id);
+    if (it.archive) loadFiles(it.archive.id, it.images);
   })
   .catch((e) => {
     document.getElementById("status").textContent = "Impossible de charger la fiche (" + e.message + ").";
@@ -313,7 +317,8 @@ const FILE_LABELS = [
   [/planche.*sans-bleed/i, "Planche d'impression (sans fond perdu)"],
   [/planche.*avec-bleed/i, "Planche d'impression (avec fond perdu)"],
   [/planche/i, "Planche d'impression"],
-  [/mbprint/i, "PDF pour MBPrint (une carte par page)"],
+  [/mbprint.*\.pdf$/i, "PDF pour MBPrint (une carte par page)"],
+  [/mbprint.*\.zip$/i, "Zip pour MBPrint"],
   [/separateur|intercalaire/i, "Séparateurs"],
   [/background/i, "Background de la campagne"],
   [/carnet.?de.?campagne/i, "Carnet de campagne"],
@@ -335,7 +340,22 @@ const formatSize = (bytes) => {
 // qu'après avoir joué la campagne) : signalés par un badge dans la liste.
 const SPOILER_FILES = /background/i;
 
-function loadFiles(archiveId) {
+// Les zips MBPrint demandent de régler le fond perdu à la main dans le générateur.
+const mbprintNote = (images) => {
+  const reglage = images && images.bleed
+    ? "Dans le générateur, choisissez « Files include bleeds » et indiquez 3,18 mm."
+    : images && images.noBleed
+      ? "Dans le générateur, choisissez « Files have no bleed – generate »."
+      : "Réglez le fond perdu dans le générateur avant de produire le PDF.";
+  return `<span class="fnote">${reglage} <a href="guide-impression.html#mbprint">Voir le guide</a></span>`;
+};
+// Plusieurs zips MBPrint : on affiche le nom du paquet (scénario, sets...).
+const deckName = (name) => {
+  const m = name.match(/mbprint-(.+)\.zip$/i);
+  return m ? ` — ${m[1].replace(/-/g, " ")}` : "";
+};
+
+function loadFiles(archiveId, images) {
   fetch(`https://archive.org/metadata/${encodeURIComponent(archiveId)}`)
     .then((r) => r.json())
     .then((meta) => {
@@ -346,8 +366,9 @@ function loadFiles(archiveId) {
       document.getElementById("filesList").innerHTML = files
         .map(
           (f) => `<li>
-            <span class="fname">${esc(labelFor(f.name))}${f.size ? ` <span class="fsize">(${esc(formatSize(Number(f.size)))})</span>` : ""}${SPOILER_FILES.test(f.name) ? ` <span class="spoiler-tag" title="Contient des éléments d'intrigue — à réserver pour après la campagne">⚠ Spoils</span>` : ""}</span>
+            <span class="fname">${esc(labelFor(f.name) + deckName(f.name))}${f.size ? ` <span class="fsize">(${esc(formatSize(Number(f.size)))})</span>` : ""}${SPOILER_FILES.test(f.name) ? ` <span class="spoiler-tag" title="Contient des éléments d'intrigue — à réserver pour après la campagne">⚠ Spoils</span>` : ""}</span>
             <a class="fdl" href="https://archive.org/download/${esc(archiveId)}/${esc(f.name)}" target="_blank">Télécharger ↓</a>
+            ${/mbprint.*\.zip$/i.test(f.name) ? mbprintNote(images) : ""}
           </li>`,
         )
         .join("");
