@@ -77,6 +77,11 @@ Idées et chantiers pas encore planifiés. Rien d'urgent ici.
       référencée dans le catalogue (Cycle 6) mais non publiée (`publie: false`,
       `etat: inconnu`). Suivre la procédure d'upload de CONTRIBUTING.md une
       fois le contenu prêt, puis passer `publie` à `true`.
+- [ ] **Vérifier les zips MBPrint avant de les réafficher** — masqués sur les
+      fiches (filtre `HIDDEN_FILES` dans `item.html`, 2026-12-29) à cause de
+      doutes sur leur qualité. Les tester dans le générateur MBPrint (recto,
+      verso, dos, fond perdu, exemplaires), corriger et ré-uploader si besoin,
+      puis retirer le filtre.
 - [ ] **Normaliser le format des images de cartes** (PNG vs JPG) : constaté que
       Shomm exporte tantôt en PNG (non compressé, ex. Matières Noires : 792
       cartes en PNG = 4,9 Go, vs Fondations/Alice en JPG = ~1,1 Go pour un
