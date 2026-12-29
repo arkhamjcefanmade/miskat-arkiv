@@ -321,7 +321,7 @@ const FILE_KINDS = [
   [6, /mbprint/i, "MBPrint"],
   [4, /planche/i, "Planche A4"],
   [7, /separateur|intercalaire/i, "Séparateurs"],
-  [5, /cartes|images|archive.?complete/i, "Cartes (images)"],
+  [5, /cartes|images|archive.?complete/i, "Cartes"],
 ];
 const kindOf = (name) => FILE_KINDS.find(([, re]) => re.test(name)) || [8, null, null];
 const labelFor = (name, images) => {
