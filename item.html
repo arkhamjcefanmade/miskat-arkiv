@@ -359,12 +359,16 @@ const deckName = (name) => {
   return m ? ` — ${m[1].replace(/-/g, " ")}` : "";
 };
 
+// Zips MBPrint masqués tant que leur qualité n'est pas validée. Ils restent sur
+// archive.org : pour les réafficher, retirer ce filtre.
+const HIDDEN_FILES = /mbprint.*\.zip$/i;
+
 function loadFiles(archiveId, images) {
   fetch(`https://archive.org/metadata/${encodeURIComponent(archiveId)}`)
     .then((r) => r.json())
     .then((meta) => {
       const files = (meta.files || []).filter(
-        (f) => !f.name.includes("/") && /\.(pdf|zip)$/i.test(f.name),
+        (f) => !f.name.includes("/") && /\.(pdf|zip)$/i.test(f.name) && !HIDDEN_FILES.test(f.name),
       );
       if (!files.length) return;
       document.getElementById("filesList").innerHTML = files
